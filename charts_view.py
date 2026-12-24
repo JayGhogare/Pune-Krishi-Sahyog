@@ -51,8 +51,15 @@ def render_bottom_tabs(df, selected_year, all_images, clf, class_features):
         st.plotly_chart(fig_bar, use_container_width=True)
     with tab2:
         if len(all_images) > 0:
+            captions = {
+                "1_cracked_soil": "भेगा पडलेली जमीन (Cracked soil)",
+                "2_low_water": "आटलेला जलसाठा (Low water)",
+                "3_jowar": "ज्वारी (Jowar)",
+                "4_wheat": "गहू (Wheat)",
+                "5_green_field": "हिरवे शेत (Green field)",
+            }
             g_cols = st.columns(len(all_images))
-            captions = ["Moderate Moisture Stress", "Severe Drought (Cracked Soil)", "Receding Reservoir", "Normal Crop Vigor", "Healthy Pasture"]
             for i, img_path in enumerate(all_images):
+                name = img_path.replace("\\", "/").split("/")[-1].rsplit(".", 1)[0]
                 with g_cols[i]:
-                    st.image(img_path, caption=captions[i] if i < len(captions) else f"Field {i+1}", use_container_width=True)
+                    st.image(img_path, caption=captions.get(name), use_container_width=True)
